@@ -15,7 +15,7 @@ class CRM_Membershiprenewal_Form_Membershiprenewalprocess extends CRM_Core_Form 
   public function setDefaultValues() {
     $defaults = array();
     $defaults['title'] = CRM_Membershiprenewal_BAO_Batch::generateRenewalBatchName();
-    $defaults['month_year'] = CRM_Utils_Array::value('month_year', $_GET);
+    $defaults['month_year'] = $_GET['month_year'] ?? NULL;
     // Get membership renewal settings
     $settingsArray = CRM_Membershiprenewal_Utils::getMembershipRenewalSettings();
     $defaults['sms_text_message'] = $settingsArray['sms_text_message'];
@@ -26,7 +26,7 @@ class CRM_Membershiprenewal_Form_Membershiprenewalprocess extends CRM_Core_Form 
   function buildQuickForm() {
 
     // Redirect to membership renewal dashboard, if renewal month/year is empty
-    $monthYear = CRM_Utils_Array::value('month_year', $_REQUEST);
+    $monthYear = $_REQUEST['month_year'] ?? NULL;
     if (empty($monthYear)) {
       CRM_Utils_System::redirect(CRM_Utils_System::url('civicrm/membershiprenewal', "reset=1"));
       CRM_Utils_System::civiExit();
