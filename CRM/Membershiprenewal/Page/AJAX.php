@@ -5,9 +5,9 @@ require_once 'CRM/Utils/Array.php';
 class CRM_Membershiprenewal_Page_AJAX
 {
   static function getExcludedMembershipsResult() {
-    $searchTerm = CRM_Utils_Array::value('searchTerm', $_REQUEST);
-    $batchId = CRM_Utils_Array::value('batchId', $_REQUEST);
-    //$year = CRM_Utils_Array::value('year', $_REQUEST);
+    $searchTerm = $_REQUEST['searchTerm'] ?? NULL;
+    $batchId = $_REQUEST['batchId'] ?? NULL;
+    //$year = $_REQUEST['year'] ?? NULL;
     if (empty($searchTerm)){
       return;
     }
