@@ -137,7 +137,7 @@ LEFT JOIN civicrm_address address ON contact.id = address.contact_id
       CRM_Membershiprenewal_BAO_Batch::updateActivityWithMessageTemplate($activityResult['id'], $activityType, $memTypeId);
     }
 
-    $message = ts("Activity moved to {$queue} queue.");
+    $message = ts("Activity moved to %1 queue.", [1 => $queue]);
     $status = 'success';
 
     // Redirect to previous page
